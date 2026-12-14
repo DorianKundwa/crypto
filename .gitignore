@@ -52,3 +52,5 @@ tradingbot/data/*.csv
 !tradingbot/data/XRPUSDT.csv
 !tradingbot/data/DOGEUSDT.csv
 tradingbot/data/intraday/
+news.db
+paper_state.json

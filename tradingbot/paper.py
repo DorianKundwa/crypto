@@ -20,6 +20,6 @@ def poll_news(store: NewsStore, feeds=FEEDS, scorer=score_headline):
 def vetoed(store: NewsStore, coin: str, now: float, cfg=Config()) -> bool:
     since = now - cfg.veto_ttl_hours * 3600
     for ts, title, ev, coins, score in store.events_since(since):
-        if score is not None and score <= -0.7 and (coin in (coins or "").split(",") or not coins):
+        if score is not None and score <= -0.7 and coin in (coins or "").split(","):   # coin must be named; untagged headlines never veto
             return True
     return False

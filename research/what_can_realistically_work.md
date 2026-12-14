@@ -15,3 +15,28 @@ Intraday day trading (our tests: all lose after costs; 97% of retail day traders
 
 ## Realistic expectations
 Single-digit to low-double-digit %/yr with real drawdowns, from diversifying 2-3 weak edges, tiny costs, volatility-based sizing and strict risk limits. The bot's value = discipline, execution, logging, re-validation — not a magic signal.
+
+---
+## Follow-up results (all reproducible from the repo; data 2024-01 -> 2026-11)
+
+**Cross-sectional reversal/momentum, top-30 liquid perps, long/short, weekly** (`tradingbot/xsection.py`): no edge. Reversal 1w: -24%/yr (Sharpe -0.7); reversal 3d: -8.5%; momentum 4w: +2.5% (Sharpe 0.07, 2nd half -0.8); momentum 12w: -23%. ~34% vol, 45-70% drawdowns. Not investable in this period.
+
+**Weekly BTC short options** (`tradingbot/options.py`, Deribit DVOL as IV + BTC settlement path; approximations: 30d IV for 7d options, no skew):
+- Implied 49.4 vs realised 44.8 vol pts (IV > RV in 75% of weeks): a premium exists but is thin.
+- 25-delta cash-secured put: +7.2%/yr option P&L, Sharpe 0.42, win 82%, worst week -18.2%, maxDD 19.7%. With a 30% spread haircut: -3.8%/yr. 2nd half of sample negative.
+- Covered call 25d: 18.2%/yr vs BTC 22.9% (vol 37% vs 48%). Short ATM straddle: -6%/yr, DD 44%.
+- Verdict: edge is real but smaller than costs can swallow; the paper's "VRP 0.14" is not reproducible in net terms with this crude model.
+
+**Portfolio layer** (`tradingbot/sleeves.py`, `portfolio_layer.py`): sleeves carry / trend / options are nearly uncorrelated (0.03-0.05).
+| Allocation | Return/yr | Vol | Sharpe | MaxDD |
+|---|---|---|---|---|
+| carry sleeve alone | 3.3% | 0.7% | 4.6 | 0.6% |
+| trend sleeve alone | 18.4% | 33% | 0.55 | 33% |
+| options sleeve alone | 5.5% | 17% | 0.32 | 20% |
+| inverse-vol (90% carry), 10% vol target | 4.6% | 1.6% | 2.8 | 1.4% |
+| equal capital, 10% vol target | 5.6% | 9.8% | 0.57 | 13.8% |
+| equal capital, 20% vol target | 8.1% | 11.7% | 0.69 | 14.4% |
+| BTC buy&hold | 23.3% | 46.7% | 0.50 | 53% |
+Second-half (2025-10 onward) returns ~0 for every portfolio variant. Inverse-vol is safe but ~= T-bill returns (Sharpe is flattering because risk-free ~4% is not subtracted).
+
+**Infrastructure added:** `collector.py` (live RSS news log with first-seen timestamps; Cointelegraph + Decrypt work, CoinDesk 429s), `paper_run.py` (daily paper-trading ledger for the trend sleeve, spot prices only, no orders), fix so untagged headlines never veto a coin.

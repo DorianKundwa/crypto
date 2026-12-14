@@ -37,6 +37,24 @@ class T(unittest.TestCase):
         self.assertEqual(b.trades, 0); self.assertEqual(b.final_equity, 10_000.0)
         self.assertGreater(len(a.curve), 0)
 
+class VetoRules(unittest.TestCase):
+    def test_untagged_headline_never_vetoes(self):
+        st, now = NewsStore(), time.time(); it = NewsItem(now, "x", "AI hackers exploit Microsoft flaw")
+        s = score_headline(it.title); st.add(it, s.score, s.event, s.coins)
+        self.assertEqual(s.event, "hack"); self.assertFalse(vetoed(st, "BTC", now))
+
+class PaperRun(unittest.TestCase):
+    def test_step_trend_and_idempotent_and_killswitch(self):
+        from tradingbot import paper_run as pr
+        up = [(i, 100 + i) for i in range(250)]; down = [(i, 400 - i) for i in range(250)]
+        closes = {c: up for c in pr.COINS}
+        st, msg = pr.step({"cash": 1000.0, "qty": {}}, closes, "d1")
+        self.assertGreater(sum(st["qty"].values()), 0); self.assertAlmostEqual(st["cash"] + sum(q * 349 for q in st["qty"].values()), 1000 - 0.001 * 1000, delta=2)
+        st2, msg2 = pr.step(st, closes, "d1"); self.assertEqual(msg2, "already ran today")
+        st3, _ = pr.step({"cash": 1000.0, "qty": {}}, {c: down for c in pr.COINS}, "d1"); self.assertEqual(st3["qty"], {})
+        st4 = {"cash": 100.0, "qty": {"BTCUSDT": 1.0}, "peak": 1000.0}      # equity ~ 100+349 -> deep drawdown -> flat
+        st4, _ = pr.step(st4, closes, "d2"); self.assertAlmostEqual(st4["qty"]["BTCUSDT"] * 349, 0, delta=1)
+
 class FakeClient:
     def __init__(self, text): self.t = text; self.messages = self
     def create(self, **kw):

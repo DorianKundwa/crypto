@@ -25,8 +25,9 @@ class NewsStore:
         if event: q += " AND event=?"; a.append(event)
         return self.db.execute(q + " ORDER BY ts", a).fetchall()
 
-def fetch_rss(url, source, timeout=10):
-    with urllib.request.urlopen(url, timeout=timeout) as r:
+def fetch_rss(url, source, timeout=15):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; research-bot)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         root = ET.fromstring(r.read())
     now = time.time()
     return [NewsItem(now, source, (i.findtext("title") or "").strip(), (i.findtext("link") or "").strip())
