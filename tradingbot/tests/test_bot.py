@@ -36,4 +36,30 @@ class T(unittest.TestCase):
         b = backtest.run(rows, veto_fn=lambda c, ts: True)
         self.assertEqual(b.trades, 0); self.assertEqual(b.final_equity, 10_000.0)
         self.assertGreater(len(a.curve), 0)
+
+class FakeClient:
+    def __init__(self, text): self.t = text; self.messages = self
+    def create(self, **kw):
+        assert "<headline>" in kw["messages"][0]["content"]
+        class R: pass
+        r = R(); c = R(); c.text = self.t; r.content = [c]; return r
+
+class AI(unittest.TestCase):
+    def test_parse_and_clip(self):
+        from tradingbot.ai_sentiment import ClaudeScorer
+        s = ClaudeScorer(FakeClient('ok {"event":"hack","coins":["SOL","FAKE"],"score":-5,"confidence":0.9}'))("x")
+        self.assertEqual((s.event, s.coins, s.score), ("hack", ("SOL",), -1.0))
+    def test_low_confidence_neutralised_and_bad_event(self):
+        from tradingbot.ai_sentiment import ClaudeScorer
+        s = ClaudeScorer(FakeClient('{"event":"buy_everything","coins":[],"score":-1,"confidence":0.2}'))("x")
+        self.assertEqual((s.event, s.score), (None, 0.0))
+    def test_fallback_on_garbage(self):
+        from tradingbot.ai_sentiment import ClaudeScorer
+        s = ClaudeScorer(FakeClient("not json"))("Solana bridge hacked")
+        self.assertEqual(s.event, "hack")
+    def test_no_key_uses_rules(self):
+        import os; os.environ.pop("ANTHROPIC_API_KEY", None)
+        from tradingbot.ai_sentiment import ClaudeScorer
+        self.assertEqual(ClaudeScorer()("Binance will delist XYZ").event, "delisting")
+
 if __name__ == "__main__": unittest.main()

@@ -8,6 +8,22 @@ Run tests: `python3 -m unittest tradingbot.tests.test_bot -v`
 3. **Risk**: per-coin and total exposure caps, drawdown kill switch. `paper_only=True`; no live order code exists.
 4. **Backtest**: funding PnL minus 4 fills of fee+slippage per round trip.
 
+## Real-data results (Binance archive, 2024-01 -> 2026-11, 6 coins)
+Fetch: `python3 -m tradingbot.data` (data.binance.vision static files; the futures API returns 451 from cloud IPs).
+Demos: `python3 -m tradingbot.demo_real`. AI scorer: `tradingbot/ai_sentiment.py` (needs `ANTHROPIC_API_KEY`; untested live).
+
+| Finding | Number |
+|---|---|
+| Mean funding, annualized | 13.2% (24H1) -> 7.9% -> 1.6% -> 3.8% -> -0.2% -> 4.6% (26H2) |
+| Default carry, full period | +3.76% total (~1.3%/yr), max DD 1.4%, costs ate 278 of 616 funding |
+| Best in-sample params | +5% in-sample, **-0.26% out-of-sample** (edge gone: funding < entry threshold) |
+| Lower fees (maker) | +5.4% total — fees matter as much as signals |
+| Price-shock veto proxy | -1.0% (churn raised costs) — a naive veto hurts |
+| BTC buy&hold, same period | +37.7% (far larger drawdowns) |
+
+**Conclusion:** classic funding carry on majors has largely decayed since 2024 and is not a profit engine by itself.
+No historical news exists, so the news veto is *unvalidated*; start logging now.
+
 ## Where profit could come from (honest ranking)
 - **Carry itself**: funding premia on perps are real but shrinking as markets mature; costs eat most small spreads (breakeven at 0.01%/8h funding is 28 intervals ≈ 9 days with default costs).
 - **News as loss avoidance, not alpha**: the veto's value is avoiding tail events (exchange hack, depeg, delisting) that wipe out months of carry. Measure it by max-drawdown reduction, not return.

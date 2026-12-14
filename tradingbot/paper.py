@@ -6,13 +6,14 @@ from .sentiment import score_headline
 
 FEEDS = [("https://www.coindesk.com/arc/outboundfeeds/rss/", "coindesk")]  # verify feed URLs before use
 
-def poll_news(store: NewsStore, feeds=FEEDS):
+def poll_news(store: NewsStore, feeds=FEEDS, scorer=score_headline):
+    """scorer: score_headline (rules) or ai_sentiment.ClaudeScorer() (Claude, rules fallback)."""
     new = 0
     for url, src in feeds:
         try: items = fetch_rss(url, src)
         except Exception as e: print("feed error", src, e); continue
         for it in items:
-            s = score_headline(it.title)
+            s = scorer(it.title)
             new += store.add(it, s.score, s.event, s.coins)
     return new
 
