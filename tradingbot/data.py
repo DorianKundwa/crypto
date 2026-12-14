@@ -45,6 +45,30 @@ def fetch(kind, symbol, start, end):
     with ThreadPoolExecutor(8) as ex: out = [x for part in ex.map(month, list(months(start, end))) for x in part]
     return sorted(set(out))
 
+def fetch_intraday(symbol, interval, start="2024-01", end="2026-11"):
+    """Spot klines at `interval` (1h, 15m ...) from the archive -> rows (ts_ms, o, h, l, c, quote_vol, taker_buy_quote_vol)."""
+    def month(m):
+        blob = _get(f"{BASE}/spot/monthly/klines/{symbol}/{interval}/{symbol}-{interval}-{m}.zip")
+        out = []
+        for r in (_rows(blob) if blob else []):
+            ts = int(r[0]); ts = ts // 1000 if ts > 10**14 else ts
+            out.append((ts, float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[7]), float(r[10])))
+        return out
+    with ThreadPoolExecutor(8) as ex: rows = [x for part in ex.map(month, list(months(start, end))) for x in part]
+    return sorted(set(rows))
+
+def build_intraday(symbols, interval, **kw):
+    (DATA / "intraday").mkdir(parents=True, exist_ok=True)
+    for s in symbols:
+        rows = fetch_intraday(s, interval, **kw)
+        with open(DATA / "intraday" / f"{s}_{interval}.csv", "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["ts_ms", "open", "high", "low", "close", "qvol", "taker_buy_qvol"]); w.writerows(rows)
+        print(s, interval, len(rows), flush=True)
+
+def load_intraday(symbol, interval):
+    import pandas as pd
+    return pd.read_csv(DATA / "intraday" / f"{symbol}_{interval}.csv").set_index("ts_ms")
+
 def build(symbols, start="2024-01", end="2026-11"):
     DATA.mkdir(exist_ok=True)
     def one(s):
@@ -104,6 +128,7 @@ def build_universe(start="2024-01", end="2026-11", workers=12, min_rows=300):
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:2] == ["--intraday"]: build_intraday(sys.argv[3:], sys.argv[2]); sys.exit()
     if sys.argv[1:] == ["--all"]: build_universe(); sys.exit()
     syms = sys.argv[1:] or ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT"]
     print("built", build(syms))

@@ -24,3 +24,14 @@ Trade is usually visible only after price reacts. **Verdict: unproven; do not si
 - Equity factor premia do not transfer cleanly to crypto ([thesis](https://projekter.aau.dk/projekter/files/839386480/master_thesis_final2026.pdf)).
 - No source found on market-making persistence/capacity. Firms' actual strategies (Renaissance, Jane Street, etc.) are proprietary; public claims are marketing.
 - **No strategy is profitable "all the time."** Robust practice = diversify across uncorrelated edges, size by volatility, cut costs, and re-validate continuously.
+
+## Day trading
+**Evidence:** Retail day trading loses money overwhelmingly. [Chague et al.](https://papers.ssrn.com/sol3/papers....act_id%3D3423101): 97% of Brazilian futures day traders who persisted 300+ days lost money, 0.4% earned more than a bank teller, and no learning was found
+([Bloomberg coverage](https://www.bloomberg.com/news/articles/2020-08-15/day-traders-in-brazil-study-would-ve-done-better-with-9-to-5-job); [Quantpedia summary](https://quantpedia.com/retail-day-trading-is-an-uphill-battle/)). Other markets: ~19–36% profitable net of fees (secondary citations).
+Best-supported crypto intraday effect: [Bitcoin intraday time-series momentum](https://research.birmingham.ac.uk/en/publications/bitcoin-intraday-time-series-momentum/), strongest in high-volume/volatility sessions.
+Time-of-day effects are unstable ([Baur et al.](https://ideas.repec.org/a/eee/finlet/v31y2019icp78-92.html)). No academic support found for ORB or VWAP reversion in crypto.
+
+**Our backtest** (`python3 -m tradingbot.demo_daytrade`, log `daytrade_results.log`; 6 coins, 1h, Jan 2024–Nov 2026, 60/40 split):
+every strategy loses after realistic costs (0.07%/side). Gross edge is ~0 or unstable (momentum was -10%/yr gross overall but +40%/yr OOS at zero cost: regime-dependent),
+and 2–4 trades/day costs 100–200%/yr. Only Donchian breakout (0.3 trades/day) was ~flat (-1.6%/yr at retail fees, +7.5%/yr at 0.03%/side), not significant.
+**Caveat:** ~8 strategies x 6 coins tested; any positive cell could be chance.
