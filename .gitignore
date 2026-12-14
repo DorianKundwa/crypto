@@ -17,7 +17,7 @@ env/
 .env/
 
 # Node / miner keys + chain databases (contain private data — NEVER commit)
-data/
+/data/
 
 # IDE / OS
 .vscode/
