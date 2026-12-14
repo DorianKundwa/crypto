@@ -46,3 +46,29 @@ Flipping only helps if the GROSS signal is anti-predictive; fees hurt both direc
 - Day trading: sign was **unstable** for momentum-4h (IS -43 gross, OOS +40), ORB (IS -31, OOS +8), taker-flow (IS -12, OOS +23): flipping made OOS worse. Only VWAP-reversion and RSI-reversion had a consistent negative gross sign (IS -18/-23, OOS -20/-15); flipped they earn ~+20/+15 gross, but only about -1.5%/+4.8%/yr net at 0.07%/side and +11%/+10% at 0.03%/side.
 - Cross-section: flips "worked" for 1w and 12w, but their in-sample gross was ~0 (-3.9, -1.0), so there was no basis for the flip; the kept signals (3d reversal, 4w momentum) lost 27-35%. OOS gross swings of +/-30-40% are ~1 standard error at 34% vol over ~1 year => noise.
 - Verdict: reversal is not a free lunch. Candidates worth paper-testing only: flipped VWAP/RSI (=breakout/trend-follow with few trades). Not deployable evidence.
+
+## Fees: forex vs crypto
+**Per round trip, % of notional** (sources: [forex.com](https://www.forex.com/en/markets/pricing/), [EarnForex worked example](https://www.earnforex.com/forum/threads/what-one-eur-usd-trade-really-costs-spread-commission-swap-worked-through.55597/), [Koinly](https://koinly.io/blog/crypto-exchange-with-lowest-fees/), [crypto.news](https://crypto.news/maker-and-taker-fees-compared-across-8-crypto-exchanges/); third-party comparison pages, entry tiers conflict, verify on official fee schedules):
+| Venue | Cost | ~Round trip | vs BTC daily vol 2.47% (our data) |
+|---|---|---|---|
+| EUR/USD standard acct (1.2 pip, $12/lot) | 0.012% | 0.012% | ~3% of a day's move (EURUSD vol assumed ~0.4%/day, unsourced) |
+| EUR/USD ECN (0.2 pip + $6/lot) | 0.008% | 0.008% | ~2% |
+| Crypto perp, maker 0.02%/side | 0.04% | 0.04% | ~1.6% |
+| Crypto perp, taker 0.04-0.05%/side + slippage (our 0.07%/side) | 0.14% | 0.14% | ~5.7% |
+| Crypto spot retail 0.10%/side | 0.20% | 0.20% | ~8% |
+Crypto taker costs are ~12-17x forex in raw %, but only ~2x per unit of volatility; crypto MAKER perp costs ~ forex-level per unit of vol. Forex extra costs: swap/rollover nightly, spread widening at rollover/news, 30:1 leverage cap.
+**Forex is not an easy escape:** ~70% median of retail CFD accounts lose money per broker risk warnings (74-89% in ESMA's 2018 analysis; [FCA](https://www.fca.org.uk/news/press-releases/fca-warns-investors-cfds-risk-losing-out-protections), [aggregator](https://www.theinvestorscentre.co.uk/trading/statistics/cfd-trading/)); academic edges are carry (robust but crash-prone, data-snooping caveat) and currency momentum (up to ~10%/yr gross, cut significantly by spreads) ([Menkhoff et al.](https://www.journals.uchicago.edu/doi/10.1086/658309)).
+
+**Our test: what if crypto fees were forex-cheap?** (6 coins, 1h, 2024-2026, net %/yr)
+| Strategy | 0.004%/side (forex-like) | 0.02% | 0.03% | 0.07% (retail taker) |
+|---|---|---|---|---|
+| momentum 4h | -22 | -70 | -101 | -222 |
+| reversal 4h | -2 | -51 | -81 | -202 |
+| ORB 2h | -18 | -30 | -37 | -66 |
+| VWAP reversion | -20 | -25 | -28 | -41 |
+| VWAP flipped | +18 | +13 | +10 | -3 |
+| RSI reversion | -20 | -22 | -24 | -29 |
+| RSI flipped | +19 | +17 | +16 | +10 |
+| Donchian 48/24 | +13.5 | +10 | +7.5 | -1.7 |
+| taker flow | -4 | -30 | -46 | -110 |
+Lower fees rescue only strategies that already have a small gross edge (flipped VWAP/RSI, Donchian); most stay negative even at forex-level costs. Fees are necessary to fix, not sufficient.
