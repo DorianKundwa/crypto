@@ -24,6 +24,15 @@ Demos: `python3 -m tradingbot.demo_real`. AI scorer: `tradingbot/ai_sentiment.py
 **Conclusion:** classic funding carry on majors has largely decayed since 2024 and is not a profit engine by itself.
 No historical news exists, so the news veto is *unvalidated*; start logging now.
 
+## Full-universe training (452 USDT perps, walk-forward OOS 2024-10 -> 2026-11)
+Reproduce: `python3 -m tradingbot.data --all` then `python3 -m tradingbot.demo_train` (log: `research/train_full_universe_results.log`).
+- The model predicts 3-day carry well (rank-IC 0.63) but that is mostly funding persistence; it does **not** beat a simple rule net of costs.
+- OOS net: majors rule +1.4% | universe funding-rank rule +3.5% (Sharpe 2.8, DD 0.6%) | ML +0.6% | random control -5.7%.
+- Raw data contains delisting/settlement/token-swap artifacts (frozen perp prices, 19k of 1M bars); unfiltered, they produced fake gains and losses.
+  `panel.flag_anomalies` zeroes those bars and blocks the symbol for 4 bars. That is an assumption: real delistings can cause real losses.
+- Treat the maker-fee row (+10.9%, 452 trades) with suspicion: thresholds scale with cost there, so it trades differently; not validated.
+- Returns are ~1-2%/yr on this capital: carry is a low-risk, low-return base, not a profit engine.
+
 ## Where profit could come from (honest ranking)
 - **Carry itself**: funding premia on perps are real but shrinking as markets mature; costs eat most small spreads (breakeven at 0.01%/8h funding is 28 intervals ≈ 9 days with default costs).
 - **News as loss avoidance, not alpha**: the veto's value is avoiding tail events (exchange hack, depeg, delisting) that wipe out months of carry. Measure it by max-drawdown reduction, not return.

@@ -1,0 +1,45 @@
+Anomalous bars flagged (delist/settlement/token-swap artifacts): 19290 of 1018261
+Universe: 452 symbols x 3195 bars (2024-01-01 -> 2026-11-30)
+
+Walk-forward training (expanding window, retrain every ~90 days, purge gap = target horizon):
+  trained on   71575 rows up to bar 891, predicting bars 900-1170
+  trained on   97509 rows up to bar 1161, predicting bars 1170-1440
+  trained on  125747 rows up to bar 1431, predicting bars 1440-1710
+  trained on  155819 rows up to bar 1701, predicting bars 1710-1980
+  trained on  186852 rows up to bar 1971, predicting bars 1980-2250
+  trained on  219953 rows up to bar 2241, predicting bars 2250-2520
+  trained on  253188 rows up to bar 2511, predicting bars 2520-2790
+  trained on  285750 rows up to bar 2781, predicting bars 2790-3060
+  trained on  317773 rows up to bar 3051, predicting bars 3060-3330
+
+Out-of-sample window: 2024-10-27 -> 2026-11-27  (2285 bars)
+
+Prediction skill OOS: rank-IC mean 0.633 (t=518.3), pooled corr 0.676
+Realised mean gross carry of top-decile predictions: 0.231% / 3d vs all -0.064% / 3d  (round trip cost 0.28%)
+
+                                     return_% annual_% max_dd_% sharpe trades funding basis costs halted
+1 majors only, funding rule              1.42     0.68     0.07   5.15      7     154     7    20  False
+2 universe, funding-rank rule            3.48     1.65     0.58   2.75     81     442    45   140  False
+3 universe, ML model                     0.64     0.31     0.21   0.93     25     124   -18    42  False
+4 control: random picks (same count)    -5.72    -2.78     6.98  -4.16     68    -422   -29   121  False
+
+Sensitivity of the ML row (NOT used to choose anything; thresholds were fixed a priori):
+  enter=1.0xRT exit=0.3xRT K=10 min_qvol=$2,000,000:  {'return_%': np.float64(2.95), 'annual_%': np.float64(1.4), 'max_dd_%': np.float64(0.21), 'sharpe': np.float64(3.06), 'trades': 87, 'funding': 366, 'basis': 78, 'costs': 149, 'halted': False}
+  enter=2.0xRT exit=0.3xRT K=10 min_qvol=$2,000,000:  {'return_%': 0.0, 'annual_%': 0.0, 'max_dd_%': 0.0, 'sharpe': np.float64(0.0), 'trades': 0, 'funding': 0, 'basis': 0, 'costs': 0, 'halted': False}
+  enter=1.5xRT exit=0.3xRT K=5 min_qvol=$2,000,000:  {'return_%': np.float64(0.87), 'annual_%': np.float64(0.41), 'max_dd_%': np.float64(0.43), 'sharpe': np.float64(0.64), 'trades': 20, 'funding': 201, 'basis': -47, 'costs': 67, 'halted': False}
+  enter=1.5xRT exit=0.3xRT K=10 min_qvol=$20,000,000:  {'return_%': np.float64(0.22), 'annual_%': np.float64(0.1), 'max_dd_%': np.float64(0.02), 'sharpe': np.float64(2.43), 'trades': 6, 'funding': 28, 'basis': 4, 'costs': 10, 'halted': False}
+
+Fee tiers on ML row:
+  taker 0.05%:  {'return_%': np.float64(0.64), 'annual_%': np.float64(0.31), 'max_dd_%': np.float64(0.21), 'sharpe': np.float64(0.93), 'trades': 25, 'funding': 124, 'basis': -18, 'costs': 42, 'halted': False}
+  taker 0.03%:  {'return_%': np.float64(4.83), 'annual_%': np.float64(2.29), 'max_dd_%': np.float64(0.21), 'sharpe': np.float64(4.52), 'trades': 126, 'funding': 453, 'basis': 154, 'costs': 125, 'halted': False}
+  maker 0.02%:  {'return_%': np.float64(10.94), 'annual_%': np.float64(5.1), 'max_dd_%': np.float64(0.2), 'sharpe': np.float64(7.99), 'trades': 452, 'funding': 542, 'basis': 900, 'costs': 348, 'halted': False}
+
+What the last model leans on (permutation importance):
+  f0         0.27377
+  prem       0.06527
+  f3         0.02095
+  f27        0.01421
+  f90        0.01190
+  prem_ma9   0.00936
+  fstd27     0.00532
+  f9         0.00486

@@ -11,6 +11,9 @@ def simulate(P, score, enter, exit_, K=10, cfg=Config(), equity=10_000.0, min_qv
     bp = ft.basis_pnl(P).values; sc = score.values
     liq = np.nan_to_num(P["QV"].shift(1).rolling(9).mean().values) >= min_qv
     ok = liq & np.isfinite(sc) & np.isfinite(F)
+    if "ANOM" in P:
+        recent = P["ANOM"].astype(float).shift(1).rolling(4, min_periods=1).max().fillna(0).values > 0   # bars i-4..i-1 only
+        ok &= ~recent
     if tradable is not None: ok &= tradable
     half = round_trip_cost(cfg) / 2
     N = np.zeros(S); eq = peak = equity; dd = 0.0; halted = False

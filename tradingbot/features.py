@@ -5,7 +5,8 @@ import numpy as np, pandas as pd
 H = 9   # 3 days
 
 def basis_pnl(P):   # per-bar pnl of long spot / short perp, fraction of notional, for bar k (close_{k-1} -> close_k)
-    return (P["PS"] / P["PS"].shift(1) - 1) - (P["PP"] / P["PP"].shift(1) - 1)
+    bp = (P["PS"] / P["PS"].shift(1) - 1) - (P["PP"] / P["PP"].shift(1) - 1)
+    return bp.mask(P["ANOM"]) .fillna(0.0).where(P["F"].notna()) if "ANOM" in P else bp
 
 def target(P, h=H):
     gross = basis_pnl(P) + P["F"].shift(-1)          # bar k: price pnl over bar k + funding paid at end of bar k

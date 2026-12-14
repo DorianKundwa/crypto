@@ -9,6 +9,8 @@ from . import panel, train, portfolio as pf, features as ft
 
 cfg = Config()
 P = panel.load_panel()
+P["ANOM"] = panel.flag_anomalies(P)
+print(f"Anomalous bars flagged (delist/settlement/token-swap artifacts): {int(P['ANOM'].sum().sum())} of {int(P['F'].notna().sum().sum())}")
 T, S = P["F"].shape
 day = lambda i: dt.datetime.fromtimestamp(P["F"].index[i] / 1000, dt.UTC).date()
 print(f"Universe: {S} symbols x {T} bars ({day(0)} -> {day(T-1)})\n")

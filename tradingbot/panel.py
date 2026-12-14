@@ -16,3 +16,12 @@ def load_panel(symbols=None):
     idx = np.arange(t0, t1 + BAR, BAR)
     get = lambda col: pd.DataFrame({s: f[col].reindex(idx) for s, f in frames.items()}, index=idx)
     return {"F": get("funding"), "PP": get("perp_close"), "PS": get("spot_close"), "QV": get("spot_qvol")}
+
+
+def flag_anomalies(P, big=0.25, wide_prem=0.05, frozen_move=0.02):
+    """Bars that look like delisting/settlement/token-swap artifacts rather than tradable moves:
+    frozen perp while spot moves, |basis pnl| > 25% in one bar, or |perp premium| > 5%. Returns boolean frame."""
+    PP, PS = P["PP"], P["PS"]
+    frozen = (PP == PP.shift(1)) & ((PS / PS.shift(1) - 1).abs() > frozen_move)
+    bp = (PS / PS.shift(1) - 1) - (PP / PP.shift(1) - 1)
+    return (frozen | (bp.abs() > big) | ((PP / PS - 1).abs() > wide_prem)).fillna(False)
