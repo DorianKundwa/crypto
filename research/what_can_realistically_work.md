@@ -40,3 +40,9 @@ Single-digit to low-double-digit %/yr with real drawdowns, from diversifying 2-3
 Second-half (2025-10 onward) returns ~0 for every portfolio variant. Inverse-vol is safe but ~= T-bill returns (Sharpe is flattering because risk-free ~4% is not subtracted).
 
 **Infrastructure added:** `collector.py` (live RSS news log with first-seen timestamps; Cointelegraph + Decrypt work, CoinDesk 429s), `paper_run.py` (daily paper-trading ledger for the trend sleeve, spot prices only, no orders), fix so untagged headlines never veto a coin.
+
+## Can we "reverse the losing strategies"? (`python3 -m tradingbot.demo_flip`, log `flip_results.log`)
+Flipping only helps if the GROSS signal is anti-predictive; fees hurt both directions. Test: choose flip from the first 60%/half, judge on the rest.
+- Day trading: sign was **unstable** for momentum-4h (IS -43 gross, OOS +40), ORB (IS -31, OOS +8), taker-flow (IS -12, OOS +23): flipping made OOS worse. Only VWAP-reversion and RSI-reversion had a consistent negative gross sign (IS -18/-23, OOS -20/-15); flipped they earn ~+20/+15 gross, but only about -1.5%/+4.8%/yr net at 0.07%/side and +11%/+10% at 0.03%/side.
+- Cross-section: flips "worked" for 1w and 12w, but their in-sample gross was ~0 (-3.9, -1.0), so there was no basis for the flip; the kept signals (3d reversal, 4w momentum) lost 27-35%. OOS gross swings of +/-30-40% are ~1 standard error at 34% vol over ~1 year => noise.
+- Verdict: reversal is not a free lunch. Candidates worth paper-testing only: flipped VWAP/RSI (=breakout/trend-follow with few trades). Not deployable evidence.
