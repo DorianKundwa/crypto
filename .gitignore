@@ -51,3 +51,4 @@ tradingbot/data/*.csv
 !tradingbot/data/BNBUSDT.csv
 !tradingbot/data/XRPUSDT.csv
 !tradingbot/data/DOGEUSDT.csv
+tradingbot/data/intraday/
