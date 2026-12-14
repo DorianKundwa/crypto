@@ -54,3 +54,6 @@ tradingbot/data/*.csv
 tradingbot/data/intraday/
 news.db
 paper_state.json
+tradingbot/data/hl/
+smartmoney.db
+smartmoney_wallets.json

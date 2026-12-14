@@ -55,6 +55,16 @@ class PaperRun(unittest.TestCase):
         st4 = {"cash": 100.0, "qty": {"BTCUSDT": 1.0}, "peak": 1000.0}      # equity ~ 100+349 -> deep drawdown -> flat
         st4, _ = pr.step(st4, closes, "d2"); self.assertAlmostEqual(st4["qty"]["BTCUSDT"] * 349, 0, delta=1)
 
+class SmartMoney(unittest.TestCase):
+    def test_aggregate_and_pick(self):
+        from tradingbot import smartmoney as sm
+        agg = sm.aggregate([{"assetPositions": [{"position": {"coin": "BTC", "szi": "1", "positionValue": "100"}}, {"position": {"coin": "ETH", "szi": "-2", "positionValue": "50"}}]},
+                            {"assetPositions": [{"position": {"coin": "BTC", "szi": "-1", "positionValue": "30"}}, {"position": {"coin": "ETH", "szi": "0", "positionValue": "0"}}]}])
+        self.assertEqual(agg["BTC"], (70.0, 100.0, 30.0, 2)); self.assertEqual(agg["ETH"][0], -50.0)
+        mk = lambda a, av, allp, mp: {"ethAddress": a, "accountValue": str(av), "windowPerformances": [["month", {"pnl": str(mp), "roi": "0.1", "vlm": "1000000"}], ["allTime", {"pnl": str(allp), "roi": "0.5", "vlm": "5000000"}]]}
+        rows = [mk("a", 1e6, 500, 100), mk("b", 1e6, 200, 190), mk("c", 1e3, 900, 0)]     # c too small; prior(a)=400, prior(b)=10
+        self.assertEqual(sm.pick_wallets(rows, top=5), ["a", "b"])
+
 class FakeClient:
     def __init__(self, text): self.t = text; self.messages = self
     def create(self, **kw):
