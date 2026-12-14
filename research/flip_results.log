@@ -1,0 +1,15 @@
+DAY TRADING (6 coins avg, %/yr)
+strategy         IS gross  flip? OOS gross OOS gross(after flip)  OOS net(flip)@0.07%  @0.03%
+momentum 4h         -43.1   FLIP      39.8                 -39.8               -247.6  -128.9
+momentum 12h          7.8   keep       6.4                   6.4               -118.4   -47.1
+ORB 2h              -31.0   FLIP       8.1                  -8.1                -58.5   -29.7
+VWAP reversion      -18.0   FLIP     -20.3                  20.3                 -1.5    11.0
+RSI reversion       -22.8   FLIP     -14.6                  14.6                  4.8    10.4
+Donchian             16.9   keep      10.7                  10.7                 -5.4     3.8
+taker flow          -11.5   FLIP      23.3                 -23.3               -132.7   -70.2
+
+CROSS-SECTION (top-30 liquid perps, weekly)
+reversal 1w    IS gross   -3.9 FLIP | OOS gross   31.9  OOS net@0.07%   26.3  @0.03%   29.5
+reversal 3d    IS gross   23.9 keep | OOS gross  -29.7  OOS net@0.07%  -35.2  @0.03%  -32.1
+momentum 4w    IS gross   35.8 keep | OOS gross  -24.0  OOS net@0.07%  -27.4  @0.03%  -25.4
+momentum 12w   IS gross   -1.0 FLIP | OOS gross   40.6  OOS net@0.07%   38.3  @0.03%   39.6

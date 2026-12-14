@@ -1,0 +1,92 @@
+[
+ {
+  "name": "freqtrade",
+  "url": "https://github.com/freqtrade/freqtrade",
+  "role": "execution+backtest+FreqAI",
+  "license_file": "LICENSE",
+  "license_head": "GNU GENERAL PUBLIC LICENSE",
+  "readme_excerpt": "# ![freqtrade](https://raw.githubusercontent.com/freqtrade/freqtrade/develop/docs/assets/freqtrade_poweredby.svg)\n\n[![Freqtrade CI](https://github.com/freqtrade/freqtrade/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/freqtrade/freqtrade/actions/workflows/ci.yml)\n[![DOI](https://joss.theoj.org/papers/10.21105/joss.04864/status.svg)](https://doi.org/10.21105/joss.04864)\n[![codecov](https://codecov.io/gh/freqtrade/freqtrade/branch/develop/graph/badge.svg?token=AD5BG3ATKI)](",
+  "bytes": 36570868
+ },
+ {
+  "name": "FinRL",
+  "url": "https://github.com/AI4Finance-Foundation/FinRL",
+  "role": "RL agents",
+  "license_file": "LICENSE",
+  "license_head": "The MIT License (MIT)",
+  "readme_excerpt": "<div align=\"center\">\n<img align=\"center\" width=\"30%\" alt=\"image\" src=\"https://github.com/AI4Finance-Foundation/FinGPT/assets/31713746/e0371951-1ce1-488e-aa25-0992dafcc139\">\n</div>\n\n# FinRL: Financial Reinforcement Learning \u2192 FinRL-X\n\n<div align=\"center\">\n<img align=\"center\" src=figs/logo_transparent_background.png width=\"55%\"/>\n</div>\n\n[![Downloads](https://static.pepy.tech/badge/finrl)](https://pepy.tech/project/finrl)\n[![Downloads](https://static.pepy.tech/badge/finrl/week)](https://pepy.tech/",
+  "bytes": 19502214
+ },
+ {
+  "name": "FinGPT",
+  "url": "https://github.com/AI4Finance-Foundation/FinGPT",
+  "role": "financial sentiment LLM",
+  "license_file": "LICENSE",
+  "license_head": "MIT License",
+  "readme_excerpt": "<div align=\"center\">\n<img align=\"center\" width=\"30%\" alt=\"image\" src=\"https://github.com/AI4Finance-Foundation/FinGPT/assets/31713746/e0371951-1ce1-488e-aa25-0992dafcc139\">\n</div>\n\n# FinGPT: Open-Source Financial Large Language Models\n[![Downloads](https://static.pepy.tech/badge/fingpt)](https://pepy.tech/project/fingpt)\n[![Downloads](https://static.pepy.tech/badge/fingpt/week)](https://pepy.tech/project/fingpt)\n[![Join Discord](https://img.shields.io/badge/Discord-Join-blue)](https://discord.gg",
+  "bytes": 23174793
+ },
+ {
+  "name": "nautilus_trader",
+  "url": "https://github.com/nautechsystems/nautilus_trader",
+  "role": "event-driven live/backtest engine",
+  "license_file": "LICENSE",
+  "license_head": "GNU LESSER GENERAL PUBLIC LICENSE",
+  "readme_excerpt": "# <img src=\"https://github.com/nautechsystems/nautilus_trader/raw/develop/assets/nautilus-trader-logo.png\" alt=\"NautilusTrader\" width=\"500\">\n\n[![rustc](https://img.shields.io/crates/msrv/nautilus-core?color=ea7233&logo=rust&label=rustc)](https://crates.io/crates/nautilus-core)\n[![crates.io](https://img.shields.io/crates/v/nautilus-core?logo=rust)](https://crates.io/crates/nautilus-core)\n[![codspeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://codspeed.io/nautechs",
+  "bytes": 154326886
+ },
+ {
+  "name": "backtrader",
+  "url": "https://github.com/mementum/backtrader",
+  "role": "backtesting",
+  "license_file": "LICENSE",
+  "license_head": "GNU GENERAL PUBLIC LICENSE",
+  "readme_excerpt": "backtrader\n==========\n\n.. image:: https://img.shields.io/pypi/v/backtrader.svg\n   :alt: PyPi Version\n   :scale: 100%\n   :target: https://pypi.python.org/pypi/backtrader/\n\n..  .. image:: https://img.shields.io/pypi/dm/backtrader.svg\n       :alt: PyPi Monthly Donwloads\n       :scale: 100%\n       :target: https://pypi.python.org/pypi/backtrader/\n\n.. image:: https://img.shields.io/pypi/l/backtrader.svg\n   :alt: License\n   :scale: 100%\n   :target: https://github.com/backtrader/backtrader/blob/master/",
+  "bytes": 7001260
+ },
+ {
+  "name": "vectorbt",
+  "url": "https://github.com/polakowo/vectorbt",
+  "role": "vectorized backtesting",
+  "license_file": "LICENSE.md",
+  "license_head": "\u201cCommons Clause\u201d License Condition v1.0",
+  "readme_excerpt": "<div align=\"center\">\n    <a href=\"https://vectorbt.pro/\" title=\"VectorBT PRO\">\n        <img src=\"https://raw.githubusercontent.com/polakowo/vectorbt/master/docs/docs/assets/logo/header-pro.svg\" />\n    </a>\n</div>\n<div align=\"center\">\n    <a href=\"https://vectorbt.dev/\" title=\"vectorbt\">\n        <img src=\"https://raw.githubusercontent.com/polakowo/vectorbt/master/docs/docs/assets/logo/header.svg\" />\n    </a>\n</div>\n\n<br>\n\n<p align=\"center\">\n    <a href=\"https://pepy.tech/project/vectorbt\" title=\"",
+  "bytes": 176137073
+ },
+ {
+  "name": "backtesting.py",
+  "url": "https://github.com/kernc/backtesting.py",
+  "role": "backtesting",
+  "license_file": "LICENSE.md",
+  "license_head": "### GNU AFFERO GENERAL PUBLIC LICENSE",
+  "readme_excerpt": "[![](https://i.imgur.com/E8Kj69Y.png)](https://kernc.github.io/backtesting.py/)\n\nBacktesting.py\n==============\n[![Build Status](https://img.shields.io/github/actions/workflow/status/kernc/backtesting.py/ci.yml?branch=master&style=for-the-badge)](https://github.com/kernc/backtesting.py/actions)\n[![Code Coverage](https://img.shields.io/codecov/c/gh/kernc/backtesting.py.svg?style=for-the-badge&label=Covr)](https://codecov.io/gh/kernc/backtesting.py)\n[![Source lines of code](https://img.shields.io/e",
+  "bytes": 4743038
+ },
+ {
+  "name": "ccxt",
+  "url": "https://github.com/ccxt/ccxt",
+  "role": "unified exchange API",
+  "license_file": "LICENSE.txt",
+  "license_head": "MIT License",
+  "readme_excerpt": "# CCXT \u2013 CryptoCurrency eXchange Trading Library\n\n[![NPM Downloads](https://img.shields.io/npm/dy/ccxt.svg)](https://www.npmjs.com/package/ccxt) [![npm](https://img.shields.io/npm/v/ccxt.svg)](https://npmjs.com/package/ccxt) [![PyPI](https://img.shields.io/pypi/v/ccxt.svg)](https://pypi.python.org/pypi/ccxt) [![NuGet version](https://img.shields.io/nuget/v/ccxt)](https://www.nuget.org/packages/ccxt) [![GoDoc](https://img.shields.io/github/v/tag/ccxt/ccxt?label=go)](https://godoc.org/github.com/c",
+  "bytes": 523949759
+ },
+ {
+  "name": "awesome-quant",
+  "url": "https://github.com/wilsonfreitas/awesome-quant",
+  "role": "curated index",
+  "license_file": null,
+  "license_head": null,
+  "readme_excerpt": "# Awesome Quant\n\nA curated list of insanely awesome libraries, packages and resources for Quants (Quantitative Finance).\n\n[![](https://awesome.re/badge.svg)](https://awesome.re)\n\nChoosing a backtesting tool? [Start with the backtesting selection guide](docs/choosing-backtesting.md)\nfor use cases, tradeoffs, and validation questions.\n\n## Contents\n\n- [Numerical Libraries & Data Structures](#numerical-libraries--data-structures)\n- [Financial Instruments & Pricing](#financial-instruments--pricing)\n-",
+  "bytes": 769483
+ },
+ {
+  "name": "awesome-systematic-trading",
+  "url": "https://github.com/paperswithbacktest/awesome-systematic-trading",
+  "role": "curated index",
+  "license_file": null,
+  "license_head": null,
+  "readme_excerpt": "<div align=\"center\">\n  <img src=\"static/images/awesome-systematic-trading.jpeg\" height=200 alt=\"\"/>\n  <h1>\u4ee4\u4eba\u656c\u754f\u7684\u7cfb\u7edf\u5316\u4ea4\u6613</h1>\n</div>\n<div align=center><img src=\"https://awesome.re/badge.svg\" /></div>\n\n[English version here](./README.md)<br>\n[\u65e5\u672c\u8a9e\u7248\u306f\u3053\u3061\u3089](./README_ja.md)\n\n\u6211\u4eec\u6b63\u5728\u6536\u96c6\u4e00\u4efd\u5173\u4e8e\u5bfb\u627e\u3001\u5f00\u53d1\u548c\u8fd0\u884c\u7cfb\u7edf\u6027\u4ea4\u6613\uff08\u91cf\u5316\u4ea4\u6613\uff09\u7b56\u7565\u7684\u8d44\u6e90\u8bba\u6587\u3001\u8f6f\u4ef6\u3001\u4e66\u7c4d\u3001\u6587\u7ae0\u6e05\u5355\u3002\n\n<!-- omit in toc -->\n### \u7528 Papers With Backtest \u590d\u73b0\u7b2c\u4e00\u7bc7\u8bba\u6587\n\n\u4ece\u5df2\u53d1\u8868\u7684\u7b56\u7565\u3001\u5bf9\u5e94\u7684 Python \u4ee3\u7801\u548c\u6570\u636e\u5f00\u59cb\u3002\u5c06\u7b56\u7565\u514b\u9686\u5230\u81ea\u5df1\u7684\u5de5\u4f5c\u533a\uff0c\u5728\u6d4f\u89c8\u5668\u4e2d\u8fd0\u884c\u56de\u6d4b\u3002\n\n**[\u8bd5\u7528\u4ef7\u503c\u4e0e\u89c4\u6a21\u6548\u5e94\u793a\u4f8b \u2192](https://paperswithbacktest.com/strategies/value-and-size-e",
+  "bytes": 871900
+ }
+]

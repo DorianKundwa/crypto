@@ -1,0 +1,22 @@
+{
+  "repos": [
+    {"name":"freqtrade","url":"https://github.com/freqtrade/freqtrade","role":"execution+backtest+FreqAI"},
+    {"name":"FinRL","url":"https://github.com/AI4Finance-Foundation/FinRL","role":"RL agents"},
+    {"name":"FinGPT","url":"https://github.com/AI4Finance-Foundation/FinGPT","role":"financial sentiment LLM"},
+    {"name":"nautilus_trader","url":"https://github.com/nautechsystems/nautilus_trader","role":"event-driven live/backtest engine"},
+    {"name":"backtrader","url":"https://github.com/mementum/backtrader","role":"backtesting"},
+    {"name":"vectorbt","url":"https://github.com/polakowo/vectorbt","role":"vectorized backtesting"},
+    {"name":"backtesting.py","url":"https://github.com/kernc/backtesting.py","role":"backtesting"},
+    {"name":"ccxt","url":"https://github.com/ccxt/ccxt","role":"unified exchange API"},
+    {"name":"awesome-quant","url":"https://github.com/wilsonfreitas/awesome-quant","role":"curated index"},
+    {"name":"awesome-systematic-trading","url":"https://github.com/paperswithbacktest/awesome-systematic-trading","role":"curated index"}
+  ],
+  "papers": [
+    {"title":"Perpetual futures pricing (He & Manela)","url":"https://arxiv.org/abs/2212.06888","status":"verified in search"},
+    {"title":"Mean reversion in daily crypto returns","url":"https://arxiv.org/abs/1903.06033","status":"verified in search; not peer-reviewed"},
+    {"title":"End-to-end LLM enhanced trading system","url":"https://arxiv.org/abs/2502.01574","status":"verified in search"},
+    {"title":"Reflective LLM agent for zero-shot crypto trading","url":"https://arxiv.org/abs/2407.09546","status":"verified in search"},
+    {"title":"Adaptive multi-agent Bitcoin trading","url":"https://arxiv.org/abs/2510.08068","status":"verified in search"},
+    {"title":"LLM + RL sentiment-driven quant trading","url":"https://arxiv.org/abs/2510.10526","status":"verified in search"}
+  ]
+}

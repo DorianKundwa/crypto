@@ -17,7 +17,7 @@ env/
 .env/
 
 # Node / miner keys + chain databases (contain private data — NEVER commit)
-data/
+/data/
 
 # IDE / OS
 .vscode/
@@ -42,3 +42,18 @@ dist/
 *.pyc
 __pycache__/
 *.spec.bak
+research/repos/
+# full-universe cache is large and regenerable: python3 -m tradingbot.data --all
+tradingbot/data/*.csv
+!tradingbot/data/BTCUSDT.csv
+!tradingbot/data/ETHUSDT.csv
+!tradingbot/data/SOLUSDT.csv
+!tradingbot/data/BNBUSDT.csv
+!tradingbot/data/XRPUSDT.csv
+!tradingbot/data/DOGEUSDT.csv
+tradingbot/data/intraday/
+news.db
+paper_state.json
+tradingbot/data/hl/
+smartmoney.db
+smartmoney_wallets.json
